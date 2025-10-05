@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Universe of Maths & Sciences — Home</title>
+  <link rel="stylesheet" href="style.css" />
+  <script defer src="script.js"></script>
+  <style>
+    /* Slider CSS */
+    * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    .slider-container {
+        position: relative;
+        width: 90%;
+        max-width: 1200px;
+        overflow: hidden;
+        border-radius: 15px;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+        margin: 20px auto; /* Center the slider */
+    }
+
+    .slider {
+        display: flex;
+        transition: transform 0.5s ease-in-out;
+        height: 500px;
+    }
+
+    .slider img {
+        min-width: 100%;
+        height: 100%;
+        object-fit: cover;
+    }
+
+    .slide-caption {
+        position: absolute;
+        bottom: 30px;
+        left: 30px;
+        color: white;
+        background-color: rgba(0, 0, 0, 0.6);
+        padding: 15px 25px;
+        border-radius: 8px;
+        max-width: 70%;
+    }
+
+    .controls {
+        position: absolute;
+        top: 50%;
+        width: 100%;
+        display: flex;
+        justify-content: space-between;
+        transform: translateY(-50%);
+        z-index: 10;
+    }
+
+    .controls button {
+        background-color: rgba(255, 255, 255, 0.7);
+        border: none;
+        width: 50px;
+        height: 50px;
+        border-radius: 50%;
+        margin: 0 15px;
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        transition: all 0.3s ease;
+    }
+
+    .indicators {
+        position: absolute;
+        bottom: 20px;
+        right: 20px;
+        display: flex;
+        gap: 10px;
+        z-index: 10;
+    }
+
+    .indicator {
+        width: 12px;
+        height: 12px;
+        border-radius: 50%;
+        background-color: rgba(255, 255, 255, 0.5);
+        cursor: pointer;
+        transition: all 0.3s ease;
+    }
+
+    .indicator.active {
+        background-color: white;
+        transform: scale(1.2);
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="index.html">Universe of Maths & Sciences</a>
+    <nav class="nav">
+      <a href="index.html" class="active">Home</a>
+      <a href="reviews.html">Reviews</a>
+      <a href="register.html">Registration</a>
+      <a href="gallery.html">Gallery</a>
+      <a href="dashboard.html">Dashboard</a>
+    </nav>
+    <button class="menu-btn" id="menuBtn" aria-label="Toggle menu">☰</button>
+
+    <img src="images/logo.jpg" alt="">
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="hero-text">
+        <h1>Excel in Grades 8–12 & Matric Rewrites</h1>
+        <p>Structured tutoring in Maths, Natural Sciences, and FET phase subjects — with a simple pricing model.</p>
+        <div class="hero-cta">
+          <a class="btn primary" href="register.html">Register Now</a>
+          <a class="btn" href="dashboard.html">Student / Tutor Login</a>
+        </div>
+      </div>
+      <div class="hero-art" aria-hidden="true">
+        <div class="orb"></div><div class="orb"></div><div class="orb"></div>
+      </div>
+    </section>
+
+    <!-- Image Slider Section -->
+    <div class="slider-container">
+        <div class="slider">
+            <div class="slide">
+                <img src="images/tutor.jpg" alt="The UMS founder X">
+                <div class="slide-caption">
+                    <h3>New Product Launch</h3>
+                    <p>Discover our revolutionary new product</p>
+                </div>
+            </div>
+            <div class="slide">
+                <img src="images/home1.jpg" alt="Our students">
+                <div class="slide-caption">
+                    <h3>Meet Our Team</h3>
+                    <p>The passionate people behind our success</p>
+                </div>
+            </div>
+            <!-- Add more slides as needed -->
+            <div class="slide">
+              <img src="images/home.jpg" alt="parents meetings">
+            </div>
+            <div class="slide">
+              <img src="images/award.jpg" alt="awards">
+            </div>
+            <div class="slide">
+              <img src="images/regi.jpg" alt="registrations">
+            </div>
+            <div class="slide">
+              <img src="images/two.jpg" alt="tutor and parents">
+            </div>
+            <div class="slide">
+              <img src="images/three.jpg" alt="back photo">
+            </div>
+            <div class="slide">
+              <img src="images/1.jpg" alt="">
+            </div>
+            <div class="slide">
+              <img src="images/2.jpg" alt="">
+            </div>
+            <div class="slide">
+              <img src="images/3.jpg" alt="">
+            </div>
+            <div class="slide">
+              <img src="images/4.jpg" alt="">
+            </div>
+            <div class="slide">
+              <img src="images/5.jpg" alt="">
+            </div>
+            <div class="slide">
+              <img src="images/6.jpg" alt="">
+            </div>
+            <div class="slide">
+              <img src="images/7.jpg" alt="">
+            </div>
+            <div class="slide">
+              <img src="images/8.jpg" alt="">
+            </div>
+            <div class="slide">
+              <img src="images/9.jpg" alt="">
+            </div>
+            <div class="slide">
+              <img src="images/10.jpg" alt="">
+            </div>
+            <div class="slide">
+              <img src="images/11.jpg" alt="">
+            </div>
+            <div class="slide">
+              <img src="images/12.jpg" alt="">
+            </div>
+            <div class="slide">
+              <img src="images/13.jpg" alt="">
+            </div>
+            <div class="slide">
+              <img src="images/14.jpg" alt="">
+            </div>
+            <div class="slide">
+              <img src="images/15.jpg" alt="">
+            </div>
+            <div class="slide">
+              <img src="images/16.jpg" alt="">
+            </div>
+            <div class="slide">
+              <img src="images/17.jpg" alt="">
+
+            </div>
+            <div class="slide">
+              <img src="images/18.jpg" alt="">
+            </div>
+            <div class="slide">
+              <img src="images/19.jpg" alt="">
+            </div>
+            <div class="slide">
+              <img src="images/20.jpg" alt="">
+            </div>
+            <div class="slide">
+              <img src="images/21.jpg" alt="">
+            </div>
+            <div class="slide">
+              <img src="images/dance.jpg" alt="">
+            </div>
+        </div>
+
+        <div class="controls">
+            <button class="prev-btn">
+                <svg viewBox="0 0 24 24">
+                    <path d="M15.41 7.41L14 6l-6 6 6 6 1.41-1.41L10.83 12z"></path>
+                </svg>
+            </button>
+            <button class="next-btn">
+                <svg viewBox="0 0 24 24">
+                    <path d="M10 6L8.59 7.41 13.17 12l-4.58 4.59L10 18l6-6z"></path>
+                </svg>
+            </button>
+        </div>
+
+        <div class="indicators">
+            <div class="indicator active"></div>
+            <div class="indicator"></div>
+            <div class="indicator"></div>
+            <div class="indicator"></div>
+        </div>
+    </div>
+    <!-- End of Image Slider Section -->
+
+    <section class="cards">
+      <article class="card">
+        <h3>Subjects by Grade</h3>
+        <ul>
+          <li><strong>Grades 8–9:</strong> Maths, Natural Sciences</li>
+          <li><strong>Grades 10–12 & Rewrites:</strong> Maths, Maths Lit, Economics, Business, Physical Sciences, Life Sciences, Accounting</li>
+        </ul>
+      </article>
+      <article class="card">
+        <h3>Simple Pricing</h3>
+        <ul>
+          <li>Maths: <strong>R300</strong>/month</li>
+          <li>Other subjects: <strong>R200</strong>/month</li>
+          <li>Combo: <strong>R500</strong>/month</li> (Maths + any 2 others; applied once if it’s cheaper)</li>
+        </ul>
+      </article>
+      <article class="card">
+        <h3>Content Library</h3>
+        <p>Tutors upload PDFs, links & notes. Students access by grade and enrolled subjects.</p>
+      </article>
+    </section>
+
+    <section class="strip">
+      <h2>Why choose us?</h2>
+      <div class="grid-3">
+        <div><h4>Experienced Tutors</h4><p>Subject specialists with a track record of results.</p></div>
+        <div><h4>Focused Curriculum</h4><p>Aligned to SA CAPS; exam-oriented techniques.</p></div>
+        <div><h4>Flexible Access</h4><p>Dashboard for notes, activities, and updates anytime.</p></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="">
+
+              <div>
+                <h2 className="font-semibold text-lg mb-4">Contact</h2>
+                <div className="space-y-2 text-gray-400">
+                  <p>Email: klausmuzondo@gmail.com</p>
+                  <p>Phone: 082 423 0745</p>
+                  <p>Location: 6151 Jumba street Tsakane</p>
+                </div>
+              </div>
+
+    <p>© <span id="year"></span> Universe of Maths & Sciences</p>
+  </footer>
+
+  <script>
+    // Slider JavaScript
+    document.addEventListener('DOMContentLoaded', function() {
+        const slider = document.querySelector('.slider');
+        const slides = document.querySelectorAll('.slide');
+        const prevBtn = document.querySelector('.prev-btn');
+        const nextBtn = document.querySelector('.next-btn');
+        const indicators = document.querySelectorAll('.indicator');
+
+        let currentIndex = 0;
+        const slideCount = slides.length;
+
+        function updateSlider() {
+            slider.style.transform = `translateX(-${currentIndex * 100}%)`;
+
+            // Update indicators
+            indicators.forEach((indicator, index) => {
+                if (index === currentIndex) {
+                    indicator.classList.add('active');
+                } else {
+                    indicator.classList.remove('active');
+                }
+            });
+        }
+
+        function nextSlide() {
+            currentIndex = (currentIndex + 1) % slideCount;
+            updateSlider();
+        }
+
+        function prevSlide() {
+            currentIndex = (currentIndex - 1 + slideCount) % slideCount;
+            updateSlider();
+        }
+
+        nextBtn.addEventListener('click', nextSlide);
+        prevBtn.addEventListener('click', prevSlide);
+
+        // Add click event to indicators
+        indicators.forEach((indicator, index) => {
+            indicator.addEventListener('click', () => {
+                currentIndex = index;
+                updateSlider();
+            });
+        });
+
+        // Auto slide every 5 seconds
+        let slideInterval = setInterval(nextSlide, 5000);
+
+        // Pause on hover
+        const sliderContainer = document.querySelector('.slider-container');
+        sliderContainer.addEventListener('mouseenter', () => {
+            clearInterval(slideInterval);
+        });
+
+        sliderContainer.addEventListener('mouseleave', () => {
+            slideInterval = setInterval(nextSlide, 5000);
+        });
+
+        // Touch support
+        let touchStartX = 0;
+        let touchEndX = 0;
+
+        sliderContainer.addEventListener('touchstart', (e) => {
+            touchStartX = e.changedTouches[0].screenX;
+            clearInterval(slideInterval);
+        });
+
+        sliderContainer.addEventListener('touchend', (e) => {
+            touchEndX = e.changedTouches[0].screenX;
+
+            if (touchEndX < touchStartX - 50) {
+                nextSlide();
+            }
+
+            if (touchEndX > touchStartX + 50) {
+                prevSlide();
+            }
+
+            slideInterval = setInterval(nextSlide, 5000);
+        });
+    });
+  </script>
+</body>
+</html>

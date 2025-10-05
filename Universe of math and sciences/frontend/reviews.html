@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Reviews — Universe of Maths & Sciences</title>
+  <link rel="stylesheet" href="style.css" />
+  <script defer src="script.js"></script>
+</head>
+<body>
+<header class="site-header">
+  <a class="brand" href="index.html">Universe of Maths & Sciences</a>
+  <nav class="nav">
+    <a href="index.html">Home</a>
+    <a href="reviews.html" class="active">Reviews</a>
+    <a href="register.html">Registration</a>
+    <a href="gallery.html">Gallery</a>
+    <a href="dashboard.html">Dashboard</a>
+  </nav>
+  <button class="menu-btn" id="menuBtn" aria-label="Toggle menu">☰</button>
+</header>
+
+<main class="narrow">
+  <h1>Learner & Parent Reviews</h1>
+  <div id="reviewsList" class="reviews"></div>
+
+  <form id="reviewForm" class="card">
+    <h3>Leave a Review</h3>
+    <label>
+      Name
+      <input type="text" name="name" required maxlength="40"/>
+    </label>
+    <label>
+      Rating
+      <select name="rating" required>
+        <option value="">Select…</option>
+        <option>5</option><option>4</option><option>3</option><option>2</option><option>1</option>
+      </select>
+    </label>
+    <label>
+      Comment
+      <textarea name="comment" required maxlength="300"></textarea>
+    </label>
+    <button class="btn primary" type="submit">Submit Review</button>
+  </form>
+</main>
+
+<footer class="site-footer">
+  <p>© <span id="year"></span> Universe of Maths & Sciences</p>
+</footer>
+</body>
+</html

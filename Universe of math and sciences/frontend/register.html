@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Registration — Universe of Maths & Sciences</title>
+  <link rel="stylesheet" href="style.css" />
+  <script defer src="script.js"></script>
+</head>
+<body>
+<header class="site-header">
+  <a class="brand" href="index.html">Universe of Maths & Sciences</a>
+  <nav class="nav">
+    <a href="index.html">Home</a>
+    <a href="reviews.html">Reviews</a>
+    <a href="register.html" class="active">Registration</a>
+    <a href="gallery.html">Gallery</a>
+    <a href="dashboard.html">Dashboard</a>
+  </nav>
+  <button class="menu-btn" id="menuBtn" aria-label="Toggle menu">☰</button>
+</header>
+
+<main class="narrow">
+  <h1>Student Registration</h1>
+  <form id="registrationForm" class="card">
+    <div class="grid-2">
+      <label>Full Name
+        <input name="name" type="text" required />
+      </label>
+      <label>Email
+        <input name="email" type="email" required />
+      </label>
+      <label>Phone
+        <input name="phone" type="tel" required />
+      </label>
+      <label>Grade
+        <select name="grade" id="gradeSelect" required>
+          <option value="">Select grade…</option>
+          <option value="8">8</option>
+          <option value="9">9</option>
+          <option value="10">10</option>
+          <option value="11">11</option>
+          <option value="12">12</option>
+          <option value="rewrite">Matric Rewrite</option>
+        </select>
+      </label>
+    </div>
+
+    <fieldset id="subjectsFieldset">
+      <legend>Choose Subjects</legend>
+      <div id="subjectsContainer" class="chips">
+        <label><input type="checkbox" name="subjects" value="mathematics" /> Mathematics (R300)</label><br />
+        <label><input type="checkbox" name="subjects" value="natural_sciences" /> Natural Sciences (R200)</label><br />
+        <label><input type="checkbox" name="subjects" value="mathliteracy" /> Math Literacy (R200)</label><br />
+        <label><input type="checkbox" name="subjects" value="physical_science" /> Physical Science (R200)</label><br />
+        <label><input type="checkbox" name="subjects" value="accounting" /> Accounting (R200)</label><br />
+        <label><input type="checkbox" name="subjects" value="life_sciences" /> Life Sciences (R200)</label><br />
+        <label><input type="checkbox" name="subjects" value="creative_arts" /> Business (R200)</label><br />
+        <label><input type="checkbox" name="subjects" value="economics" /> Economics (R200)</label><br />
+      </div>
+      <div id="selectedSubjects"></div>
+    </fieldset>
+
+    <div class="summary">
+      <p id="feesBreakdown">Select subjects to see pricing…</p>
+      <h3 id="totalFee">Total: R0 / month</h3>
+    </div>
+
+    <button class="btn primary" type="submit">Register</button>
+  </form>
+
+  <div class="info">
+    <h3>Pricing Rules</h3>
+    <ul>
+      <li>Maths: R300 / month</li>
+      <li>Other subjects: R200 / month</li>
+      <li>Combo (applies once): Maths + any 2 other subjects = R500 / month</li>
+    </ul>
+  </div>
+
+  <div id="successMessage" class="hidden"></div>
+</main>
+
+<footer class="site-footer">
+  <div>
+    <h2 class="font-semibold text-lg mb-4">Payment Details</h2>
+    <div class="space-y-2 text-gray-400">
+      <p>Account Number: 10149569171</p>
+      <p>Account Holder: Mpho Nyathi</p>
+      <p>Bank: Standard Bank</p>
+    </div>
+    <p>© <span id="year"></span> Universe of Maths & Sciences</p>
+  </div>
+</footer>
+
+<script>
+  document.getElementById('gradeSelect').addEventListener('change', function() {
+    const grade = this.value;
+    const subjectsContainer = document.getElementById('subjectsContainer');
+    const selectedSubjectsDiv = document.getElementById('selectedSubjects');
+
+    // Clear previous selections
+    const checkboxes = subjectsContainer.querySelectorAll('input[type="checkbox"]');
+    checkboxes.forEach(checkbox => {
+      checkbox.checked = false;
+    });
+    selectedSubjectsDiv.innerHTML = ''; // Clear selected subjects display
+
+    // Enable/disable subjects based on grade
+    if (grade === '8' || grade === '9') {
+      // Only allow Mathematics and Natural Sciences
+      checkboxes.forEach(checkbox => {
+        if (checkbox.value === 'mathematics' || checkbox.value === 'natural_sciences') {
+          checkbox.disabled = false;
+        } else {
+          checkbox.disabled = true;
+        }
+      });
+    } else {
+      // Enable all subjects for grades 10 and above
+      checkboxes.forEach(checkbox => {
+        checkbox.disabled = false;
+      });
+    }
+  });
+
+  const subjectsContainer = document.getElementById('subjectsContainer');
+  subjectsContainer.addEventListener('change', function() {
+    const selectedSubjects = [];
+    const checkboxes = this.querySelectorAll('input[type="checkbox"]:checked');
+    let total = 0;
+
+    checkboxes.forEach(checkbox => {
+      selectedSubjects.push(checkbox.value);
+      if (checkbox.value === 'mathematics') {
+        total += 300; // Maths fee
+      } else {
+        total += 200; // Other subjects fee
+      }
+    });
+
+    // Check for combo discount
+    if (selectedSubjects.includes('mathematics') && selectedSubjects.length >= 3) {
+      total = 500; // Combo price
+    }
+
+    // Display selected subjects
+    const selectedSubjectsDiv = document.getElementById('selectedSubjects');
+    selectedSubjectsDiv.innerHTML = selectedSubjects.length > 0 ? 'Selected Subjects: ' + selectedSubjects.join(', ') : '';
+
+    // Update total fee
+    document.getElementById('totalFee').innerText = 'Total: R' + total + ' / month';
+  });
+
+  document.getElementById('registrationForm').addEventListener('submit', function(event) {
+    event.preventDefault(); // Prevent default form submission
+
+    // Check if all fields are filled
+    const inputs = this.querySelectorAll('input, select');
+    let allFilled = true;
+    let subjectsChecked = false;
+
+    inputs.forEach(input => {
+      if (!input.value && input.type !== 'checkbox') {
+        allFilled = false;
+      }
+    });
+
+    // Check if at least one subject is selected
+    const checkboxes = subjectsContainer.querySelectorAll('input[type="checkbox"]');
+    checkboxes.forEach(checkbox => {
+      if (checkbox.checked) {
+        subjectsChecked = true;
+      }
+    });
+
+    // Show success message if all fields are filled and at least one subject is selected
+    if (allFilled && subjectsChecked) {
+      const totalAmount = document.getElementById('totalFee').innerText.replace('Total: R', '').replace(' / month', '');
+      document.getElementById('successMessage').innerHTML = `Successfully registered! Please make a payment of R${totalAmount} to the following account:<br>
+      Account Number: 10149569171<br>
+      Account Holder: Mpho Nyathi<br>
+      Bank: Standard Bank`;
+      document.getElementById('successMessage').classList.remove('hidden');
+      this.reset(); // Reset the form
+    } else {
+      alert('Please fill in all fields correctly and select at least one subject.');
+    }
+  });
+</script>
+</body>
+</html>

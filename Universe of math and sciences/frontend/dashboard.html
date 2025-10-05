@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Dashboard — Universe of Maths & Sciences</title>
+  <link rel="stylesheet" href="style.css" />
+  <script defer src="script.js"></script>
+</head>
+<body>
+<header class="site-header">
+  <a class="brand" href="index.html">Universe of Maths & Sciences</a>
+  <nav class="nav">
+    <a href="index.html">Home</a>
+    <a href="reviews.html">Reviews</a>
+    <a href="register.html">Registration</a>
+    <a href="gallery.html">Gallery</a>
+    <a href="dashboard.html" class="active">Dashboard</a>
+  </nav>
+  <button class="menu-btn" id="menuBtn" aria-label="Toggle menu">☰</button>
+</header>
+
+<main class="dash">
+  <aside class="panel">
+    <h3>Log in</h3>
+    <div id="authBox">
+      <form id="studentLogin" class="stack">
+        <h4>Student Login</h4>
+        <label>Email <input type="email" name="email" required /></label>
+        <button class="btn" type="submit">Login</button>
+      </form>
+
+      <form id="tutorLogin" class="stack">
+        <h4>Tutor Login</h4>
+        <label>Email <input type="email" name="email" required value="tutor@ums.co.za" /></label>
+        <label>Password <input type="password" name="password" required value="password123" /></label>
+        <button class="btn" type="submit">Login</button>
+        <small>Demo: tutor@ums.co.za / password123</small>
+      </form>
+
+      <div id="whoami" class="hidden"></div>
+    </div>
+  </aside>
+
+  <section class="panel">
+    <h3>Student Area</h3>
+    <div id="studentArea" class="hidden">
+      <div class="summary">
+        <h4 id="studentName"></h4>
+        <p><strong>Grade:</strong> <span id="studentGrade"></span></p>
+        <p><strong>Subjects:</strong> <span id="studentSubjects"></span></p>
+        <p><strong>Monthly Total:</strong> <span id="studentTotal"></span></p>
+      </div>
+
+      <div class="content-block">
+        <h4>Content Library</h4>
+        <div id="studentContent" class="content-list"></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="panel">
+    <h3>Tutor Area</h3>
+    <div id="tutorArea" class="hidden">
+      <form id="contentForm" class="card">
+        <div class="grid-3">
+          <label>Grade
+            <select name="grade" required>
+              <option value="">Select…</option>
+              <option>8</option><option>9</option><option>10</option>
+              <option>11</option><option>12</option><option>rewrite</option>
+            </select>
+          </label>
+          <label>Subject
+            <select name="subject" id="tutorSubject" required></select>
+          </label>
+          <label>Type
+            <select name="type" required>
+              <option>Link</option>
+              <option>File</option>
+              <option>Note</option>
+              <option>Question</option> <!-- Added option for questions -->
+            </select>
+          </label>
+        </div>
+        <label>Title
+          <input type="text" name="title" required maxlength="80"/>
+        </label>
+        <label>URL (for links) / Note / Question
+          <input type="text" name="payload" placeholder="https://… or note/question text" />
+        </label>
+        <label>Attach File (optional)
+          <input type="file" name="file" accept="image/*,video/*,application/pdf" />
+        </label>
+        <button class="btn primary" type="submit">Upload</button>
+      </form>
+
+      <div class="content-block">
+        <h4>All Uploaded Content</h4>
+        <div id="allContent" class="content-list"></div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <p>© <span id="year"></span> Universe of Maths & Sciences</p>
+</footer>
+</body>
+</html>
